@@ -7,10 +7,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bongkar zip project
+      - name: Bongkar zip dan perbaiki settings
         run: |
           unzip -o *.zip
-          ls -R | head -50
+          cat > DetektorRoomWangi/settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = 'DetektorRoomWangi'
+          include ':app'
+          EOF
+          cat DetektorRoomWangi/settings.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
